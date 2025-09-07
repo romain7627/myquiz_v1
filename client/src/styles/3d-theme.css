@@ -1,0 +1,301 @@
+/* Thème 3D Global pour MyQuiz - Version Simplifiée */
+
+/* Animations CSS personnalisées */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rotate-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+  }
+  50% { 
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(78, 205, 196, 0.6);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes morph-shape {
+  0% { border-radius: 20px; transform: rotate(0deg); }
+  25% { border-radius: 50px; transform: rotate(90deg); }
+  50% { border-radius: 10px; transform: rotate(180deg); }
+  75% { border-radius: 30px; transform: rotate(270deg); }
+  100% { border-radius: 20px; transform: rotate(360deg); }
+}
+
+/* Classes d'animation 3D */
+.animate-float-gentle {
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 8s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.animate-morph-shape {
+  animation: morph-shape 6s ease-in-out infinite;
+}
+
+/* Thème 3D Global pour MyQuiz */
+
+/* Variables CSS pour la cohérence */
+:root {
+  --primary-3d: #4ecdc4;
+  --secondary-3d: #96ceb4;
+  --accent-3d: #feca57;
+  --danger-3d: #ff6b6b;
+  --success-3d: #45b7d1;
+  --warning-3d: #ff9ff3;
+  --info-3d: #54a0ff;
+  --purple-3d: #5f27cd;
+  --teal-3d: #00d2d3;
+  
+  /* Gradients 3D */
+  --gradient-primary: linear-gradient(135deg, var(--primary-3d), var(--secondary-3d));
+  --gradient-accent: linear-gradient(135deg, var(--accent-3d), var(--warning-3d));
+  --gradient-danger: linear-gradient(135deg, var(--danger-3d), #ff4757);
+  --gradient-success: linear-gradient(135deg, var(--success-3d), var(--info-3d));
+  --gradient-rainbow: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+  
+  /* Ombres 3D */
+  --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.05);
+  --shadow-3d-hover: 0 30px 60px rgba(0, 0, 0, 0.15), 0 15px 30px rgba(0, 0, 0, 0.1);
+  --shadow-3d-inset: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  /* Bordures 3D */
+  --border-3d: 2px solid rgba(255, 255, 255, 0.2);
+  --border-3d-hover: 2px solid rgba(255, 255, 255, 0.3);
+  
+  /* Transitions 3D */
+  --transition-3d: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-3d-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Classes utilitaires 3D */
+.glass-3d {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: var(--border-3d);
+  box-shadow: var(--shadow-3d);
+}
+
+.glass-3d:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border: var(--border-3d-hover);
+  box-shadow: var(--shadow-3d-hover);
+  transform: translateY(-2px);
+}
+
+.card-3d {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border: var(--border-3d);
+  border-radius: 20px;
+  box-shadow: var(--shadow-3d);
+  transition: var(--transition-3d);
+}
+
+.card-3d:hover {
+  transform: translateY(-5px) rotateX(5deg);
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.button-3d {
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: 15px;
+  box-shadow: var(--shadow-3d);
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: var(--transition-3d);
+  position: relative;
+  overflow: hidden;
+}
+
+.button-3d::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.button-3d:hover::before {
+  left: 100%;
+}
+
+.button-3d:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.button-3d:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Animations 3D personnalisées */
+@keyframes float-3d {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-10px) rotateX(5deg); }
+}
+
+@keyframes rotate-3d {
+  0% { transform: rotateY(0deg) rotateX(0deg); }
+  25% { transform: rotateY(90deg) rotateX(5deg); }
+  50% { transform: rotateY(180deg) rotateX(0deg); }
+  75% { transform: rotateY(270deg) rotateX(-5deg); }
+  100% { transform: rotateY(360deg) rotateX(0deg); }
+}
+
+@keyframes pulse-3d {
+  0%, 100% { transform: scale(1) rotateZ(0deg); }
+  50% { transform: scale(1.05) rotateZ(2deg); }
+}
+
+@keyframes glow-3d {
+  0%, 100% { box-shadow: var(--shadow-3d), 0 0 20px rgba(78, 205, 196, 0.3); }
+  50% { box-shadow: var(--shadow-3d-hover), 0 0 40px rgba(78, 205, 196, 0.6); }
+}
+
+@keyframes morph-3d {
+  0% { border-radius: 20px; transform: rotateX(0deg) rotateY(0deg); }
+  25% { border-radius: 30px; transform: rotateX(5deg) rotateY(5deg); }
+  50% { border-radius: 15px; transform: rotateX(0deg) rotateY(10deg); }
+  75% { border-radius: 25px; transform: rotateX(-5deg) rotateY(5deg); }
+  100% { border-radius: 20px; transform: rotateX(0deg) rotateY(0deg); }
+}
+
+/* Classes d'animation 3D */
+.animate-float-3d {
+  animation: float-3d 3s ease-in-out infinite;
+}
+
+.animate-rotate-3d {
+  animation: rotate-3d 4s linear infinite;
+}
+
+.animate-pulse-3d {
+  animation: pulse-3d 2s ease-in-out infinite;
+}
+
+.animate-glow-3d {
+  animation: glow-3d 2s ease-in-out infinite;
+}
+
+.animate-morph-3d {
+  animation: morph-3d 6s ease-in-out infinite;
+}
+
+/* Effets de particules */
+.particles-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particles-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(150, 206, 180, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 40% 40%, rgba(254, 202, 87, 0.1) 0%, transparent 50%);
+  animation: float-3d 8s ease-in-out infinite;
+}
+
+/* Textes holographiques */
+.holographic-text {
+  background: var(--gradient-rainbow);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s ease infinite;
+  text-shadow: 0 0 30px rgba(78, 205, 196, 0.5);
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Effets de profondeur */
+.depth-1 { transform: translateZ(10px); }
+.depth-2 { transform: translateZ(20px); }
+.depth-3 { transform: translateZ(30px); }
+.depth-4 { transform: translateZ(40px); }
+.depth-5 { transform: translateZ(50px); }
+
+/* Responsive 3D */
+@media (max-width: 768px) {
+  .card-3d:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+  
+  .button-3d:hover {
+    transform: translateY(-1px) scale(1.02);
+  }
+  
+  .glass-3d:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Optimisations de performance */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Thème sombre 3D */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.3), 0 10px 20px rgba(0, 0, 0, 0.2);
+    --shadow-3d-hover: 0 30px 60px rgba(0, 0, 0, 0.4), 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glass-3d {
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .card-3d {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+  }
+}
