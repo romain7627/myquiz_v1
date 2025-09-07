@@ -33,18 +33,18 @@ setLoading(false);
 
 
 return (
-<div className="container-app py-8">
+<div className="container-app py-8 px-4">
 <form onSubmit={onSubmit} className="card max-w-md mx-auto">
-<h1 className="text-xl font-bold">Connexion</h1>
-{error && <p className="mt-2 text-red-600 text-sm">{error}</p>}
-<label className="label mt-4">Email</label>
-<input className="input" type="email" value={email} onChange={e=>setEmail(e.target.value)} required />
-<label className="label mt-4">Mot de passe</label>
-<input className="input" type="password" value={pwd} onChange={e=>setPwd(e.target.value)} required />
+<h1 className="text-lg sm:text-xl font-bold text-center">Connexion</h1>
+{error && <p className="mt-2 text-red-600 text-sm text-center">{error}</p>}
+<label className="label mt-4 text-sm sm:text-base">Email</label>
+<input className="input w-full" type="email" value={email} onChange={e=>setEmail(e.target.value)} required />
+<label className="label mt-4 text-sm sm:text-base">Mot de passe</label>
+<input className="input w-full" type="password" value={pwd} onChange={e=>setPwd(e.target.value)} required />
 
 <Captcha value={captcha} onChange={setCaptcha} error={error} />
 
-<button className="btn btn-primary mt-6" disabled={loading || !captcha}>{loading? 'Connexion…' : 'Se connecter'}</button>
+<button className="btn btn-primary mt-6 w-full" disabled={loading || !captcha}>{loading? 'Connexion…' : 'Se connecter'}</button>
 
 <SocialAuth mode="login" />
 

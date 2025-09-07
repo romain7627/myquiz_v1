@@ -3,6 +3,661 @@
  * Palette de couleurs et typographie cohérentes
  */
 
+/* ===========================================
+   RESPONSIVE DESIGN GLOBAL - MYQUIZ
+   =========================================== */
+
+/* ===========================================
+   BREAKPOINTS
+   =========================================== */
+/* 
+  xs: 0px - 575px (mobile)
+  sm: 576px - 767px (tablet portrait)
+  md: 768px - 991px (tablet landscape)
+  lg: 992px - 1199px (desktop)
+  xl: 1200px+ (large desktop)
+*/
+
+/* ===========================================
+   CONTAINER RESPONSIVE
+   =========================================== */
+.container-app {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .container-app {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-app {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-app {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-app {
+    padding-left: 3rem;
+    padding-right: 3rem;
+    max-width: 1280px;
+  }
+}
+
+/* ===========================================
+   MOBILE FIRST RESPONSIVE
+   =========================================== */
+@media (max-width: 640px) {
+  .container-app {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  /* Amélioration de la lisibilité sur mobile */
+  .text-responsive-2xl {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  
+  .text-responsive-xl {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  
+  .text-responsive-lg {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  
+  /* Espacement optimisé pour mobile */
+  .py-responsive {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  .px-responsive {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  /* Boutons plus accessibles sur mobile */
+  .btn-responsive {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  
+  .btn-responsive-lg {
+    min-height: 48px;
+    font-size: 1.125rem;
+  }
+}
+
+/* ===========================================
+   TYPOGRAPHY RESPONSIVE
+   =========================================== */
+.text-responsive-xs {
+  font-size: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-xs {
+    font-size: 0.875rem;
+  }
+}
+
+.text-responsive-sm {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-sm {
+    font-size: 1rem;
+  }
+}
+
+.text-responsive-base {
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-base {
+    font-size: 1.125rem;
+  }
+}
+
+.text-responsive-lg {
+  font-size: 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-lg {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .text-responsive-lg {
+    font-size: 1.5rem;
+  }
+}
+
+.text-responsive-xl {
+  font-size: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-xl {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .text-responsive-xl {
+    font-size: 1.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive-xl {
+    font-size: 2.25rem;
+  }
+}
+
+.text-responsive-2xl {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-2xl {
+    font-size: 1.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .text-responsive-2xl {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive-2xl {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .text-responsive-2xl {
+    font-size: 3.75rem;
+  }
+}
+
+.text-responsive-3xl {
+  font-size: 1.875rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-3xl {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .text-responsive-3xl {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive-3xl {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .text-responsive-3xl {
+    font-size: 4.5rem;
+  }
+}
+
+.text-responsive-4xl {
+  font-size: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-4xl {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .text-responsive-4xl {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive-4xl {
+    font-size: 4.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .text-responsive-4xl {
+    font-size: 6rem;
+  }
+}
+
+/* ===========================================
+   SPACING RESPONSIVE
+   =========================================== */
+.p-responsive {
+  padding: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .p-responsive {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .p-responsive {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .p-responsive {
+    padding: 2rem;
+  }
+}
+
+.px-responsive {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .px-responsive {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .px-responsive {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .px-responsive {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.py-responsive {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .py-responsive {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .py-responsive {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .py-responsive {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* ===========================================
+   GRID RESPONSIVE
+   =========================================== */
+.grid-responsive-1 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-responsive-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .grid-responsive-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grid-responsive-3 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .grid-responsive-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid-responsive-4 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .grid-responsive-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid-responsive-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ===========================================
+   FLEX RESPONSIVE
+   =========================================== */
+.flex-responsive {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .flex-responsive {
+    flex-direction: row;
+  }
+}
+
+.flex-responsive-reverse {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+@media (min-width: 640px) {
+  .flex-responsive-reverse {
+    flex-direction: row;
+  }
+}
+
+.flex-responsive-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.flex-responsive-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .flex-responsive-center {
+    flex-direction: row;
+  }
+}
+
+.flex-responsive-between {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+  .flex-responsive-between {
+    flex-direction: row;
+  }
+}
+
+/* ===========================================
+   BUTTONS RESPONSIVE
+   =========================================== */
+.btn-responsive {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .btn-responsive {
+    width: auto;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+.btn-responsive-lg {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .btn-responsive-lg {
+    width: auto;
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+  }
+}
+
+.btn-responsive-xl {
+  width: 100%;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .btn-responsive-xl {
+    width: auto;
+    padding: 1.25rem 2.5rem;
+    font-size: 1.25rem;
+  }
+}
+
+/* ===========================================
+   CARDS RESPONSIVE
+   =========================================== */
+.card-responsive {
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .card-responsive {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-responsive {
+    padding: 2rem;
+  }
+}
+
+.card-responsive-sm {
+  padding: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .card-responsive-sm {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .card-responsive-sm {
+    padding: 1.5rem;
+  }
+}
+
+.card-responsive-lg {
+  padding: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .card-responsive-lg {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-responsive-lg {
+    padding: 2.5rem;
+  }
+}
+
+/* ===========================================
+   NAVBAR SCROLL IMPROVEMENTS
+   =========================================== */
+.force-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5563 #1f2937;
+}
+
+.force-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.force-scroll::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 3px;
+}
+
+.force-scroll::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.force-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Gradient de fin pour masquer le scroll */
+.navbar-scroll-gradient {
+  position: relative;
+}
+
+.navbar-scroll-gradient::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(to top, #111827, transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ===========================================
+   UTILITIES RESPONSIVE
+   =========================================== */
+.hidden-mobile {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .hidden-mobile {
+    display: block;
+  }
+}
+
+.hidden-desktop {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .hidden-desktop {
+    display: none;
+  }
+}
+
+.visible-mobile {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .visible-mobile {
+    display: none;
+  }
+}
+
+.visible-desktop {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .visible-desktop {
+    display: block;
+  }
+}
+
+.text-center-mobile {
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .text-center-mobile {
+    text-align: left;
+  }
+}
+
+.text-left-mobile {
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .text-left-mobile {
+    text-align: center;
+  }
+}
+
 /* === PALETTE DE COULEURS PRINCIPALE === */
 :root {
   /* Couleurs primaires - Dégradés indigo-purple-pink */

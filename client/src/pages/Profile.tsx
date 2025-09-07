@@ -110,22 +110,22 @@ return (
   <SimpleFloatingParticles />
   <SimpleFloatingObjects />
   
-  <div className="relative z-10 container-app py-8">
+  <div className="relative z-10 container-app py-6 px-4">
     {/* Header spectaculaire avec animations 3D */}
     <motion.div
       initial={{ opacity: 0, y: -50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, ease: "easeOut" }}
-      className="text-center mb-12 relative"
+      className="text-center mb-8 sm:mb-12 relative px-4"
     >
       <SimpleHolographicText 
         text="👤 Mon Profil" 
-        className="mb-6"
+        className="mb-4 sm:mb-6 text-responsive-2xl"
         color="#5f27cd"
         size={2}
       />
       <motion.p 
-        className="text-xl text-gray-600 max-w-2xl mx-auto mb-8"
+        className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto mb-6 sm:mb-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8 }}
@@ -134,7 +134,7 @@ return (
       </motion.p>
       
       <motion.div 
-        className="flex justify-center gap-6 flex-wrap"
+        className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-6 flex-wrap"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.8 }}

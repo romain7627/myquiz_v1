@@ -38,16 +38,16 @@ export default function Contact() {
 
   if (success) {
     return (
-      <div className="container-app py-8">
-        <div className="max-w-2xl mx-auto">
+      <div className="container-app py-6 px-4">
+        <div className="max-w-xs sm:max-w-md md:max-w-2xl mx-auto">
           <div className="card text-center">
-            <div className="text-6xl mb-4">✅</div>
-            <h1 className="text-2xl font-bold text-green-600 mb-4">Message envoyé !</h1>
-            <p className="text-gray-600 mb-6">
+            <div className="text-4xl sm:text-6xl mb-4">✅</div>
+            <h1 className="text-xl sm:text-2xl font-bold text-green-600 mb-4">Message envoyé !</h1>
+            <p className="text-sm sm:text-base text-gray-600 mb-6">
               Merci pour votre message. Nous vous répondrons dans les plus brefs délais.
             </p>
             <button 
-              className="btn btn-primary"
+              className="btn btn-primary text-sm sm:text-base"
               onClick={() => setSuccess(false)}
             >
               Envoyer un autre message
@@ -59,48 +59,48 @@ export default function Contact() {
   }
 
   return (
-    <div className="container-app py-8">
+    <div className="container-app py-6 px-4">
       {/* Header spectaculaire */}
-      <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+      <div className="text-center mb-8 sm:mb-12">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
           📧 Nous Contacter
         </h1>
-        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto">
           Une question ? Un problème ? Nous sommes là pour vous aider !
         </p>
-        <div className="mt-6 flex justify-center gap-4">
-          <div className="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full">
-            <span className="text-xl">⚡</span>
-            <span className="font-semibold text-blue-700">Réponse rapide</span>
+        <div className="mt-4 sm:mt-6 flex flex-wrap justify-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 bg-blue-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-xl">⚡</span>
+            <span className="font-semibold text-blue-700 text-sm sm:text-base">Réponse rapide</span>
           </div>
-          <div className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full">
-            <span className="text-xl">🛡️</span>
-            <span className="font-semibold text-green-700">Support 24/7</span>
+          <div className="flex items-center gap-2 bg-green-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-xl">🛡️</span>
+            <span className="font-semibold text-green-700 text-sm sm:text-base">Support 24/7</span>
           </div>
-          <div className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-full">
-            <span className="text-xl">💬</span>
-            <span className="font-semibold text-purple-700">Chat en direct</span>
+          <div className="flex items-center gap-2 bg-purple-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-xl">💬</span>
+            <span className="font-semibold text-purple-700 text-sm sm:text-base">Chat en direct</span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto">
-        <div className="grid gap-8 lg:grid-cols-3">
+      <div className="max-w-xs sm:max-w-2xl md:max-w-4xl mx-auto">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-3">
           {/* Formulaire de contact */}
           <div className="lg:col-span-2">
             <div className="card bg-gradient-to-br from-white to-blue-50 border-0 shadow-xl">
-              <div className="p-8">
-                <h2 className="text-2xl font-bold mb-6 text-gray-800">💬 Envoyez-nous un message</h2>
+              <div className="p-4 sm:p-6 md:p-8">
+                <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-gray-800">💬 Envoyez-nous un message</h2>
                 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid gap-6 md:grid-cols-2">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                  <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
                     <div className="relative">
                       <label className="block text-sm font-semibold text-gray-700 mb-2">
                         👤 Nom complet *
                       </label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                        className="w-full px-3 sm:px-4 py-2 sm:py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors text-sm sm:text-base"
                         value={form.name}
                         onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
                         placeholder="Votre nom complet"
@@ -114,7 +114,7 @@ export default function Contact() {
                       </label>
                       <input
                         type="email"
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                        className="w-full px-3 sm:px-4 py-2 sm:py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors text-sm sm:text-base"
                         value={form.email}
                         onChange={(e) => setForm(prev => ({ ...prev, email: e.target.value }))}
                         placeholder="votre@email.com"
@@ -129,7 +129,7 @@ export default function Contact() {
                     </label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                      className="w-full px-3 sm:px-4 py-2 sm:py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors text-sm sm:text-base"
                       value={form.subject}
                       onChange={(e) => setForm(prev => ({ ...prev, subject: e.target.value }))}
                       placeholder="Sujet de votre message"
@@ -142,8 +142,8 @@ export default function Contact() {
                       💭 Message *
                     </label>
                     <textarea
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors resize-none"
-                      rows={6}
+                      className="w-full px-3 sm:px-4 py-2 sm:py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors resize-none text-sm sm:text-base"
+                      rows={4}
                       value={form.message}
                       onChange={(e) => setForm(prev => ({ ...prev, message: e.target.value }))}
                       placeholder="Décrivez votre question ou problème en détail..."

@@ -101,49 +101,50 @@ export default function Friends() {
   }
 
   return (
-    <div className="container-app py-8">
+    <div className="container-app py-6 px-4">
       {/* Header spectaculaire */}
-      <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold bg-gradient-to-r from-green-600 via-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+      <div className="text-center mb-8 sm:mb-12">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-600 via-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
           👥 Mes Amis
         </h1>
-        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto">
           Connectez-vous avec d'autres développeurs et partagez vos progrès
         </p>
-        <div className="mt-6 flex justify-center gap-4">
-          <div className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full">
-            <span className="text-2xl">👥</span>
-            <span className="font-semibold text-green-700">{friends.length} Amis</span>
+        <div className="mt-4 sm:mt-6 flex flex-wrap justify-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 bg-green-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-2xl">👥</span>
+            <span className="font-semibold text-green-700 text-sm sm:text-base">{friends.length} Amis</span>
           </div>
-          <div className="flex items-center gap-2 bg-orange-50 px-4 py-2 rounded-full">
-            <span className="text-2xl">⏳</span>
-            <span className="font-semibold text-orange-700">{pending.length} En attente</span>
+          <div className="flex items-center gap-2 bg-orange-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-2xl">⏳</span>
+            <span className="font-semibold text-orange-700 text-sm sm:text-base">{pending.length} En attente</span>
           </div>
-          <div className="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full">
-            <span className="text-2xl">🔍</span>
-            <span className="font-semibold text-blue-700">Recherche active</span>
+          <div className="flex items-center gap-2 bg-blue-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-2xl">🔍</span>
+            <span className="font-semibold text-blue-700 text-sm sm:text-base">Recherche active</span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-xs sm:max-w-2xl md:max-w-6xl mx-auto">
         {/* Tabs modernes */}
-        <div className="flex gap-2 mb-8 bg-gray-100 p-2 rounded-2xl">
+        <div className="flex gap-1 sm:gap-2 mb-6 sm:mb-8 bg-gray-100 p-1 sm:p-2 rounded-2xl">
           <button
-            className={`flex-1 py-3 px-6 rounded-xl font-semibold transition-all duration-200 ${
+            className={`flex-1 py-2 sm:py-3 px-3 sm:px-6 rounded-xl font-semibold transition-all duration-200 text-sm sm:text-base ${
               activeTab === 'friends' 
                 ? 'bg-white text-blue-600 shadow-md' 
                 : 'text-gray-600 hover:text-gray-800'
             }`}
             onClick={() => setActiveTab('friends')}
           >
-            <div className="flex items-center justify-center gap-2">
-              <span className="text-xl">👥</span>
-              <span>Amis ({friends.length})</span>
+            <div className="flex items-center justify-center gap-1 sm:gap-2">
+              <span className="text-lg sm:text-xl">👥</span>
+              <span className="hidden sm:inline">Amis ({friends.length})</span>
+              <span className="sm:hidden">({friends.length})</span>
             </div>
           </button>
           <button
-            className={`flex-1 py-3 px-6 rounded-xl font-semibold transition-all duration-200 ${
+            className={`flex-1 py-2 sm:py-3 px-3 sm:px-6 rounded-xl font-semibold transition-all duration-200 text-sm sm:text-base ${
               activeTab === 'pending' 
                 ? 'bg-white text-orange-600 shadow-md' 
                 : 'text-gray-600 hover:text-gray-800'

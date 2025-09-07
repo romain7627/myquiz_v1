@@ -72,7 +72,7 @@ return (
   <SimpleFloatingParticles />
   <SimpleFloatingObjects />
   
-  <div className="relative z-10 container-app py-8">
+  <div className="relative z-10 container-app py-6 px-4">
     {/* Header spectaculaire avec animations 3D */}
     <motion.div
       initial={{ opacity: 0, y: -50 }}
@@ -80,15 +80,15 @@ return (
       transition={{ duration: 1, ease: "easeOut" }}
       className="relative"
     >
-      <SimpleCard3D className="mb-8" color="#4ecdc4">
-        <div className="text-center">
+      <SimpleCard3D className="mb-6 sm:mb-8" color="#4ecdc4">
+        <div className="text-center px-4">
           <SimpleHolographicText 
             text="MyQuiz Hub" 
-            className="mb-4"
+            className="mb-3 sm:mb-4 text-responsive-2xl"
             color="#4ecdc4"
           />
           <motion.p 
-            className="text-xl text-gray-600 mb-6"
+            className="text-base sm:text-lg md:text-xl text-gray-600 mb-4 sm:mb-6 max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
@@ -96,23 +96,23 @@ return (
             Des quizzes de codage par niveau: Débutant, Intermédiaire, Expert
           </motion.p>
           <motion.div 
-            className="flex gap-4 justify-center"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8 }}
           >
-            <Link to="/quizzes" className="btn btn-primary transform hover:scale-110 transition-all duration-300">
+            <Link to="/quizzes" className="btn btn-primary btn-responsive transform hover:scale-110 transition-all duration-300">
               🚀 Commencer
             </Link>
-            <Link to={user ? "/profile" : "/login"} className="btn transform hover:scale-110 transition-all duration-300">
+            <Link to={user ? "/profile" : "/login"} className="btn btn-responsive transform hover:scale-110 transition-all duration-300">
               👤 {user ? "Mon profil" : "Se connecter"}
             </Link>
           </motion.div>
         </div>
       </SimpleCard3D>
       
-      {/* Forme morphante décorative */}
-      <div className="absolute top-0 right-0 w-32 h-32 opacity-20">
+      {/* Forme morphante décorative - cachée sur mobile */}
+      <div className="hidden sm:block absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 opacity-20">
         <SimpleMorphingShape 
           colors={["#ff6b6b", "#4ecdc4", "#45b7d1"]}
           morphSpeed={0.3}
@@ -128,8 +128,8 @@ return (
         transition={{ delay: 0.3, duration: 0.8 }}
         className="relative"
       >
-        <SimpleCard3D className="mt-6" color="#96ceb4">
-          <div className="flex items-center gap-6">
+        <SimpleCard3D className="mt-4 sm:mt-6" color="#96ceb4">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
             <motion.div
               whileHover={{ scale: 1.1, rotate: 5 }}
               transition={{ type: "spring", stiffness: 300 }}
@@ -137,12 +137,12 @@ return (
               <img 
                 src={me.avatar_url || '/default-avatar.svg'} 
                 alt="avatar" 
-                className="w-20 h-20 rounded-full border-4 border-white shadow-2xl" 
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-white shadow-2xl" 
               />
             </motion.div>
-            <div className="grow">
+            <div className="grow text-center sm:text-left">
               <motion.div 
-                className="font-bold text-xl text-gray-800"
+                className="font-bold text-lg sm:text-xl text-gray-800"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
@@ -150,7 +150,7 @@ return (
                 Progression
               </motion.div>
               <motion.div 
-                className="text-sm text-gray-600 mb-3"
+                className="text-sm sm:text-base text-gray-600 mb-3"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.7 }}
@@ -197,7 +197,7 @@ return (
           className="mb-8 text-center"
           color="#feca57"
         />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {/* Total quizzes */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -209,14 +209,14 @@ return (
             <SimpleCard3D color="#4ecdc4">
               <div className="text-center">
                 <motion.div 
-                  className="text-4xl font-bold text-blue-600"
+                  className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-600"
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 1, type: "spring", stiffness: 200 }}
                 >
                   {stats.totalQuizzes}
                 </motion.div>
-                <div className="text-gray-600 font-semibold">Quiz complétés</div>
+                <div className="text-xs sm:text-sm text-gray-600 font-semibold">Quiz complétés</div>
                 <motion.div 
                   className="text-3xl mt-2"
                   animate={{ rotate: [0, 10, -10, 0] }}

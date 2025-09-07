@@ -42,22 +42,22 @@ return (
   <SimpleFloatingParticles />
   <SimpleFloatingObjects />
   
-  <div className="relative z-10 container-app py-8">
+  <div className="relative z-10 container-app py-6 px-4">
     {/* Header spectaculaire avec animations 3D */}
     <motion.div
       initial={{ opacity: 0, y: -50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, ease: "easeOut" }}
-      className="text-center mb-12 relative"
+      className="text-center mb-8 sm:mb-12 relative px-4"
     >
       <SimpleHolographicText 
         text="🎯 Quiz Center" 
-        className="mb-6"
+        className="mb-4 sm:mb-6 text-responsive-2xl"
         color="#4ecdc4"
         size={2}
       />
       <motion.p 
-        className="text-xl text-gray-600 max-w-2xl mx-auto mb-8"
+        className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto mb-6 sm:mb-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8 }}
@@ -66,33 +66,33 @@ return (
       </motion.p>
       
       <motion.div 
-        className="flex justify-center gap-6 flex-wrap"
+        className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-6 flex-wrap"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.8 }}
       >
         <motion.div 
-          className="flex items-center gap-3 bg-blue-50 px-6 py-3 rounded-full shadow-lg"
+          className="flex items-center gap-2 sm:gap-3 bg-blue-50 px-4 sm:px-6 py-2 sm:py-3 rounded-full shadow-lg w-full sm:w-auto justify-center"
           whileHover={{ scale: 1.05, rotateY: 5 }}
           transition={{ type: "spring", stiffness: 300 }}
         >
           <motion.span 
-            className="text-3xl"
+            className="text-2xl sm:text-3xl"
             animate={{ rotate: [0, 10, -10, 0] }}
             transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
           >
             🚀
           </motion.span>
-          <span className="font-bold text-blue-700 text-lg">{quizzes.length} Quiz disponibles</span>
+          <span className="font-bold text-blue-700 text-sm sm:text-base md:text-lg">{quizzes.length} Quiz disponibles</span>
         </motion.div>
         
         <motion.div 
-          className="flex items-center gap-3 bg-green-50 px-6 py-3 rounded-full shadow-lg"
+          className="flex items-center gap-2 sm:gap-3 bg-green-50 px-4 sm:px-6 py-2 sm:py-3 rounded-full shadow-lg w-full sm:w-auto justify-center"
           whileHover={{ scale: 1.05, rotateY: 5 }}
           transition={{ type: "spring", stiffness: 300 }}
         >
           <motion.span 
-            className="text-3xl"
+            className="text-2xl sm:text-3xl"
             animate={{ scale: [1, 1.2, 1] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           >
@@ -310,7 +310,7 @@ return (
     {/* Grille de quizzes avec animations 3D */}
     {!loading && !error && (
       <motion.div 
-        className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8 }}

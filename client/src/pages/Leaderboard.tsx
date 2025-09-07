@@ -83,21 +83,21 @@ export default function Leaderboard() {
       <SimpleFloatingParticles />
       <SimpleFloatingObjects />
       
-      <div className="relative z-10 container-app py-8">
+      <div className="relative z-10 container-app py-6 px-4">
         {/* Header spectaculaire */}
         <motion.div
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           <SimpleHolographicText 
             text="🏆 Classement Global" 
-            className="mb-6"
+            className="mb-4 text-responsive-2xl"
             color="#feca57"
           />
           <motion.p 
-            className="text-xl text-gray-600 max-w-2xl mx-auto mb-8"
+            className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto mb-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
@@ -108,7 +108,7 @@ export default function Leaderboard() {
 
         {/* Filtres de temps */}
         <motion.div 
-          className="flex justify-center gap-4 mb-8"
+          className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-6 sm:mb-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
@@ -116,7 +116,7 @@ export default function Leaderboard() {
           {(['daily', 'weekly', 'monthly', 'all'] as const).map((period) => (
             <motion.button
               key={period}
-              className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
+              className={`px-3 sm:px-4 md:px-6 py-2 sm:py-3 rounded-xl font-semibold transition-all duration-300 text-sm sm:text-base ${
                 timeframe === period
                   ? 'bg-gradient-to-r from-yellow-500 to-orange-600 text-white shadow-lg'
                   : 'text-gray-600 hover:bg-white hover:text-yellow-600'
@@ -140,24 +140,24 @@ export default function Leaderboard() {
           transition={{ delay: 0.6, duration: 0.8 }}
         >
           <SimpleCard3D color="#feca57">
-            <div className="p-8">
+            <div className="p-4 sm:p-6 lg:p-8">
               {loading ? (
-                <div className="text-center py-12">
+                <div className="text-center py-8 sm:py-12">
                   <motion.div 
-                    className="text-6xl mb-4"
+                    className="text-4xl sm:text-6xl mb-4"
                     animate={{ rotate: 360 }}
                     transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                   >
                     ⏳
                   </motion.div>
-                  <p className="text-xl text-gray-600">Chargement du classement...</p>
+                  <p className="text-lg sm:text-xl text-gray-600">Chargement du classement...</p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3 sm:space-y-4">
                   {leaderboard.map((entry, index) => (
                     <motion.div
                       key={entry.id}
-                      className={`flex items-center gap-6 p-6 rounded-2xl transition-all duration-300 ${
+                      className={`flex flex-col sm:flex-row items-center gap-3 sm:gap-4 lg:gap-6 p-4 sm:p-6 rounded-2xl transition-all duration-300 ${
                         entry.rank <= 3 
                           ? 'bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200' 
                           : 'bg-white border-2 border-gray-100 hover:border-gray-200'
@@ -168,7 +168,7 @@ export default function Leaderboard() {
                       whileHover={{ scale: 1.02, rotateY: 2 }}
                     >
                       {/* Rang */}
-                      <div className="text-3xl font-bold text-center w-16">
+                      <div className="text-2xl sm:text-3xl font-bold text-center w-12 sm:w-16">
                         {getRankIcon(entry.rank)}
                       </div>
 
@@ -177,21 +177,21 @@ export default function Leaderboard() {
                         <img 
                           src={entry.avatar_url || '/default-avatar.svg'} 
                           alt={entry.name}
-                          className="w-16 h-16 rounded-full border-4 border-white shadow-lg"
+                          className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-4 border-white shadow-lg"
                         />
                         {entry.rank <= 3 && (
-                          <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs font-bold">
+                          <div className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 w-5 h-5 sm:w-6 sm:h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs font-bold">
                             {entry.rank}
                           </div>
                         )}
                       </div>
 
                       {/* Informations utilisateur */}
-                      <div className="flex-1">
-                        <h3 className="text-xl font-bold text-gray-800 mb-1">
+                      <div className="flex-1 text-center sm:text-left">
+                        <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-1">
                           {entry.name}
                         </h3>
-                        <div className="flex items-center gap-4 text-sm text-gray-600">
+                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4 text-xs sm:text-sm text-gray-600">
                           <span className={`font-semibold ${getLevelColor(entry.level)}`}>
                             Niveau {entry.level}
                           </span>
@@ -208,11 +208,11 @@ export default function Leaderboard() {
                       </div>
 
                       {/* Score moyen */}
-                      <div className="text-right">
-                        <div className="text-2xl font-bold text-indigo-600 mb-1">
+                      <div className="text-center sm:text-right">
+                        <div className="text-xl sm:text-2xl font-bold text-indigo-600 mb-1">
                           {entry.averageScore}%
                         </div>
-                        <div className="text-sm text-gray-500">Score moyen</div>
+                        <div className="text-xs sm:text-sm text-gray-500">Score moyen</div>
                       </div>
                     </motion.div>
                   ))}

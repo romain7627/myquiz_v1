@@ -23,6 +23,12 @@ import LearningPath from "./pages/LearningPath";
 import Achievements from "./pages/Achievements";
 import Mentorship from "./pages/Mentorship";
 import ProjectShowcase from "./pages/ProjectShowcase";
+import MentionsLegales from "./pages/MentionsLegales";
+import Confidentialite from "./pages/Confidentialite";
+import Cookies from "./pages/Cookies";
+import CGU from "./pages/CGU";
+import Footer from "./components/Footer";
+import CookieBanner from "./components/CookieBanner";
 
 
 export default function App() {
@@ -30,7 +36,7 @@ export default function App() {
     <div className="min-h-screen bg-gray-50">
       <Header />
       <Navbar />
-      <main className="min-h-screen">
+      <main className="min-h-screen ml-16 sm:ml-18 md:ml-20 lg:ml-64 xl:ml-80">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
@@ -53,10 +59,18 @@ export default function App() {
           <Route path="/achievements" element={<ProtectedRoute><Achievements /></ProtectedRoute>} />
           <Route path="/mentorship" element={<Mentorship />} />
           <Route path="/projects" element={<ProjectShowcase />} />
+          
+          {/* Pages légales */}
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
+          <Route path="/confidentialite" element={<Confidentialite />} />
+          <Route path="/cookies" element={<Cookies />} />
+          <Route path="/cgu" element={<CGU />} />
+          
           <Route path="*" element={<div className="container-app py-10">Page non trouvée.</div>} />
         </Routes>
       </main>
-      <footer className="py-6 text-center text-sm text-gray-500 bg-white border-t border-gray-200">© {new Date().getFullYear()} myquiz</footer>
+      <Footer />
+      <CookieBanner />
     </div>
   );
 }

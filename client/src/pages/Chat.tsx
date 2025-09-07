@@ -72,39 +72,39 @@ export default function Chat() {
   };
 
   return (
-    <div className="container-app py-8">
+    <div className="container-app py-6 px-4">
       {/* Header spectaculaire */}
-      <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+      <div className="text-center mb-6 sm:mb-8">
+        <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
           🤖 Assistant IA
         </h1>
-        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto">
           Votre assistant personnel pour toutes vos questions de programmation
         </p>
-        <div className="mt-4 flex justify-center gap-4">
-          <div className="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full">
-            <span className="text-xl">💬</span>
-            <span className="font-semibold text-blue-700">Chat en temps réel</span>
+        <div className="mt-4 flex flex-wrap justify-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 bg-blue-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-xl">💬</span>
+            <span className="font-semibold text-blue-700 text-sm sm:text-base">Chat en temps réel</span>
           </div>
-          <div className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full">
-            <span className="text-xl">🧠</span>
-            <span className="font-semibold text-green-700">IA intelligente</span>
+          <div className="flex items-center gap-2 bg-green-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-xl">🧠</span>
+            <span className="font-semibold text-green-700 text-sm sm:text-base">IA intelligente</span>
           </div>
-          <div className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-full">
-            <span className="text-xl">⚡</span>
-            <span className="font-semibold text-purple-700">Réponses instantanées</span>
+          <div className="flex items-center gap-2 bg-purple-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-xl">⚡</span>
+            <span className="font-semibold text-purple-700 text-sm sm:text-base">Réponses instantanées</span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-xs sm:max-w-2xl md:max-w-4xl mx-auto">
         <div className="card bg-gradient-to-br from-white to-blue-50 border-0 shadow-xl">
           {/* Header du chat */}
-          <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-t-lg">
+          <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 sm:p-6 rounded-t-lg">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
-                  <span className="text-2xl">🤖</span>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                  <span className="text-xl sm:text-2xl">🤖</span>
                 </div>
                 <div>
                   <h2 className="text-xl font-bold">Assistant Programmation</h2>

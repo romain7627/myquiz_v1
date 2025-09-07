@@ -36,14 +36,14 @@ export default function Navbar() {
       {/* Sidebar */}
       <motion.aside
         className={`fixed left-0 top-0 h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 shadow-2xl z-50 transition-all duration-300 flex flex-col ${
-          isExpanded ? 'w-64' : 'w-16'
+          isExpanded ? 'w-64 sm:w-72 md:w-80' : 'w-16 sm:w-18 md:w-20'
         }`}
         initial={{ x: -64 }}
         animate={{ x: 0 }}
         transition={{ duration: 0.3 }}
       >
         {/* Logo */}
-        <div className="flex items-center justify-center h-16 border-b border-gray-700">
+        <div className="flex items-center justify-center h-16 border-b border-gray-700 px-2">
           <div className="flex items-center gap-3 text-white">
             <motion.div
               className="text-2xl"
@@ -70,7 +70,7 @@ export default function Navbar() {
 
         {/* Toggle Button */}
         <motion.button
-          className="absolute -right-3 top-8 w-6 h-6 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center text-white text-xs transition-colors shadow-lg"
+          className="absolute -right-3 top-8 w-6 h-6 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center text-white text-xs transition-colors shadow-lg z-10"
           onClick={() => setIsExpanded(!isExpanded)}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
@@ -79,15 +79,15 @@ export default function Navbar() {
         </motion.button>
 
         {/* Navigation avec scroll */}
-        <nav className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 hover:scrollbar-thumb-gray-500 min-h-0 force-scroll">
-          <div className={`py-4 space-y-2 ${isExpanded ? 'px-2' : 'px-1'}`}>
+        <nav className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 hover:scrollbar-thumb-gray-500 min-h-0 force-scroll relative">
+          <div className={`py-4 space-y-1 ${isExpanded ? 'px-4' : 'px-2'}`}>
             {filteredNavItems.map((item, index) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) => `
                   flex items-center gap-3 py-3 rounded-xl transition-all duration-200 group relative
-                  ${isExpanded ? 'px-4 mx-2' : 'px-2 mx-1 justify-center'}
+                  ${isExpanded ? 'px-4 mx-2' : 'px-3 mx-1 justify-center'}
                   ${isActive 
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg' 
                     : 'text-gray-300 hover:bg-gray-700 hover:text-white'
@@ -131,10 +131,13 @@ export default function Navbar() {
               </NavLink>
             ))}
           </div>
+          
+          {/* Gradient de fin pour masquer le scroll */}
+          <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-gray-900 to-transparent pointer-events-none"></div>
         </nav>
 
         {/* Footer de la navbar */}
-        <div className="border-t border-gray-700 p-4">
+        <div className="border-t border-gray-700 p-3 sm:p-4">
           <div className="text-center">
             <AnimatePresence>
               {isExpanded && (
@@ -145,8 +148,8 @@ export default function Navbar() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <div>🎯 myquiz</div>
-                  <div>Plateforme d'apprentissage</div>
+                  <div className="font-semibold">🎯 myquiz</div>
+                  <div className="text-xs">Plateforme d'apprentissage</div>
                 </motion.div>
               )}
             </AnimatePresence>

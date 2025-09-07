@@ -138,21 +138,21 @@ export default function Challenges() {
       <SimpleFloatingParticles />
       <SimpleFloatingObjects />
       
-      <div className="relative z-10 container-app py-8">
+      <div className="relative z-10 container-app py-6 px-4">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <SimpleHolographicText 
             text="🎯 Défis & Missions" 
-            className="mb-6"
+            className="mb-4 sm:mb-6 text-responsive-2xl"
             color="#ff6b6b"
           />
           <motion.p 
-            className="text-xl text-gray-600 max-w-2xl mx-auto mb-8"
+            className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto mb-6 sm:mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
@@ -163,49 +163,49 @@ export default function Challenges() {
 
         {/* Statistiques globales */}
         <motion.div 
-          className="grid gap-6 md:grid-cols-3 mb-8"
+          className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-6 sm:mb-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
         >
           <SimpleCard3D color="#4ecdc4">
-            <div className="text-center p-6">
+            <div className="text-center p-4 sm:p-6">
               <motion.div 
-                className="text-4xl mb-3"
+                className="text-3xl sm:text-4xl mb-3"
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
                 🏆
               </motion.div>
-              <div className="text-3xl font-bold text-blue-600 mb-2">{completedChallenges}</div>
-              <div className="text-gray-600">Défis complétés</div>
+              <div className="text-2xl sm:text-3xl font-bold text-blue-600 mb-2">{completedChallenges}</div>
+              <div className="text-sm sm:text-base text-gray-600">Défis complétés</div>
             </div>
           </SimpleCard3D>
 
           <SimpleCard3D color="#96ceb4">
-            <div className="text-center p-6">
+            <div className="text-center p-4 sm:p-6">
               <motion.div 
-                className="text-4xl mb-3"
+                className="text-3xl sm:text-4xl mb-3"
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               >
                 📊
               </motion.div>
-              <div className="text-3xl font-bold text-green-600 mb-2">{completionRate}%</div>
-              <div className="text-gray-600">Taux de réussite</div>
+              <div className="text-2xl sm:text-3xl font-bold text-green-600 mb-2">{completionRate}%</div>
+              <div className="text-sm sm:text-base text-gray-600">Taux de réussite</div>
             </div>
           </SimpleCard3D>
 
           <SimpleCard3D color="#feca57">
-            <div className="text-center p-6">
+            <div className="text-center p-4 sm:p-6">
               <motion.div 
-                className="text-4xl mb-3"
+                className="text-3xl sm:text-4xl mb-3"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
               >
                 ⚡
               </motion.div>
-              <div className="text-3xl font-bold text-yellow-600 mb-2">
+              <div className="text-2xl sm:text-3xl font-bold text-yellow-600 mb-2">
                 {challenges.reduce((sum, c) => sum + (c.completed ? c.reward.xp : 0), 0)}
               </div>
               <div className="text-gray-600">XP gagnés</div>

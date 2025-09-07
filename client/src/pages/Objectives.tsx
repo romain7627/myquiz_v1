@@ -49,42 +49,42 @@ export default function Objectives() {
 
   if (loading) {
     return (
-      <div className="container-app py-8">
+      <div className="container-app py-6 px-4">
         <p className="text-gray-600">Chargement...</p>
       </div>
     );
   }
 
   return (
-    <div className="container-app py-8">
+    <div className="container-app py-6 px-4">
       {/* Header spectaculaire */}
-      <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-600 via-red-600 to-pink-600 bg-clip-text text-transparent mb-4">
+      <div className="text-center mb-8 sm:mb-12">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-600 via-red-600 to-pink-600 bg-clip-text text-transparent mb-4">
           🎯 Mes Objectifs
         </h1>
-        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-xs sm:max-w-md md:max-w-2xl mx-auto">
           Suivez votre progression et atteignez vos objectifs de programmation
         </p>
-        <div className="mt-6 flex justify-center gap-4">
-          <div className="flex items-center gap-2 bg-orange-50 px-4 py-2 rounded-full">
-            <span className="text-2xl">🏆</span>
-            <span className="font-semibold text-orange-700">Niveau {userData?.level || 1}</span>
+        <div className="mt-4 sm:mt-6 flex flex-wrap justify-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 bg-orange-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-2xl">🏆</span>
+            <span className="font-semibold text-orange-700 text-sm sm:text-base">Niveau {userData?.level || 1}</span>
           </div>
-          <div className="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full">
-            <span className="text-2xl">⚡</span>
-            <span className="font-semibold text-blue-700">{userData?.xp || 0} XP</span>
+          <div className="flex items-center gap-2 bg-blue-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-2xl">⚡</span>
+            <span className="font-semibold text-blue-700 text-sm sm:text-base">{userData?.xp || 0} XP</span>
           </div>
-          <div className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full">
-            <span className="text-2xl">🎯</span>
-            <span className="font-semibold text-green-700">{objectives.length} Objectifs</span>
+          <div className="flex items-center gap-2 bg-green-50 px-3 sm:px-4 py-2 rounded-full">
+            <span className="text-lg sm:text-2xl">🎯</span>
+            <span className="font-semibold text-green-700 text-sm sm:text-base">{objectives.length} Objectifs</span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-xs sm:max-w-2xl md:max-w-6xl mx-auto">
         {/* Statistiques générales avec design moderne */}
         {stats && userData && (
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12">
             <div className="card bg-gradient-to-br from-blue-500 to-blue-600 text-white border-0 text-center transform hover:scale-105 transition-all duration-300">
               <div className="text-4xl font-bold mb-2">{userData.level}</div>
               <div className="text-blue-100">Niveau actuel</div>
