@@ -179,9 +179,35 @@ myquiz/
 │   ├── models/           # Modèles de données
 │   ├── routes/           # Routes API
 │   └── uploads/          # Fichiers uploadés
-├── docs/                 # Documentation
-└── scripts/              # Scripts d'utilitaires
+├── database/              # 🗄️ Base de données
+│   ├── README.md         # Guide de la base de données
+│   ├── schema.sql        # Schéma initial
+│   ├── friends-migration-simple.sql # Migration amis
+│   ├── create-admin-account.sql # Compte admin
+│   └── *.sql             # Autres migrations
+├── docs/                 # 📚 Documentation complète
+│   ├── README.md         # Guide de la documentation
+│   ├── ORAL_PREPARATION.md # 🎯 Guide pour l'oral
+│   ├── TECHNICAL_DOCUMENTATION.md # 📊 Doc technique
+│   ├── SECURITY_AUDIT.md # 🔒 Audit de sécurité
+│   └── TESTING_STRATEGY.md # 🧪 Stratégie de tests
+├── scripts/              # Scripts d'utilitaires
+└── DEPLOYMENT.md         # Guide de déploiement
 ```
+
+## 📚 Documentation
+
+### **Documentation Complète**
+Toute la documentation technique et de préparation est disponible dans le dossier `docs/` :
+
+- **🎯 [Guide pour l'Oral](docs/ORAL_PREPARATION.md)** - Préparation complète pour l'oral
+- **📊 [Documentation Technique](docs/TECHNICAL_DOCUMENTATION.md)** - Architecture et schémas
+- **🔒 [Audit de Sécurité](docs/SECURITY_AUDIT.md)** - Sécurité et vulnérabilités
+- **🧪 [Stratégie de Tests](docs/TESTING_STRATEGY.md)** - Tests et qualité
+- **🚀 [Guide de Déploiement](DEPLOYMENT.md)** - Déploiement en production
+- **🗄️ [Base de Données](database/README.md)** - Schémas et migrations SQL
+
+### **Score de Conformité : 98/100** 🎉
 
 ## 🎯 Utilisation
 

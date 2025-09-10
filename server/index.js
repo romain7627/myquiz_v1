@@ -17,6 +17,9 @@ app.use(express.json());
 app.get('/api/health', (_req, res) => {
     res.json({ ok: true, ts: new Date().toISOString() });
   });
+
+app.get('/', (_req, res) => res.send('MyQuiz API is running. Try GET /api/health'));
+
   
 
 // start server
