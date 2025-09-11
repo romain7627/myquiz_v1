@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "./styles/3d-theme.css";
+
+
+@theme {
+--color-brand-500: oklch(0.78 0.12 132); /* vert principal */
+--color-brand-600: oklch(0.72 0.12 132);
+--color-accent-500: oklch(0.85 0.18 95); /* jaune accent */
+}
+
+
+html, body, #root { height: 100%; }
+body { @apply bg-gray-50 text-gray-900; }
+
+
+.container-app { @apply max-w-5xl mx-auto px-4; }
+.card { @apply bg-white rounded-2xl shadow p-5; }
+.btn { @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium shadow-sm ring-1 ring-inset ring-gray-200 hover:bg-gray-50 active:scale-[0.99] transition; }
+.btn-primary { @apply bg-brand-500 text-white ring-0 hover:bg-brand-600; }
+.input { @apply w-full rounded-xl border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500; }
+.label { @apply text-sm font-medium text-gray-700; }
