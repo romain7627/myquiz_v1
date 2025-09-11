@@ -1,0 +1,38 @@
+[{
+  "_id": {
+    "$oid": "68bd8750f7fc260e87fe94a4"
+  },
+  "name": "trani",
+  "email": "rt27@gmail.om",
+  "subject": "test",
+  "message": "test test",
+  "status": "new",
+  "ip_address": "::1",
+  "user_agent": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36",
+  "created_at": {
+    "$date": "2025-09-07T13:23:28.770Z"
+  },
+  "updated_at": {
+    "$date": "2025-09-07T13:23:28.772Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68bd895ef7fc260e87fe94a6"
+  },
+  "name": "romain",
+  "email": "romain@gmail.com",
+  "subject": "romain",
+  "message": "romain",
+  "status": "new",
+  "ip_address": "::1",
+  "user_agent": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36",
+  "created_at": {
+    "$date": "2025-09-07T13:32:14.066Z"
+  },
+  "updated_at": {
+    "$date": "2025-09-07T13:32:14.066Z"
+  },
+  "__v": 0
+}]
